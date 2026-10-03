@@ -1,0 +1,85 @@
+    <% layout("/layouts/boilerplate") %>
+    <br>
+    <br>
+    <h3>Create a new listing</h3>
+    <form method="POST" action="/listings" class="needs-validation" novalidate>
+    
+    <div class="row">
+
+        <div class="col-8 offset-2">
+             <div class="mb-3">
+        <label for="title" class="form-label">Title</label>
+        <input name="listing[title]"
+        placeholder="entrer title"
+        type="text"
+        class="form-control"
+        required min="1">
+
+        <div class="valid-feedback">Title Looks Good</div>
+    </div>
+
+    <div class="mb-3">
+        <label for="description" class="form label">Description</label>
+      <textarea 
+        name="listing[description]"
+        placeholder="enter description"
+        class="form-control"
+        required>
+      </textarea>
+    </div>
+
+    <div class="mb-3">
+        <label for="image" class="form-label">Image Link</label>
+        <input name="listing[image]" placeholder="enter iamge URL/Link" type="text" class="form-control">
+    </div>
+        
+    <div class="row">
+        <div class="mb-3 col-md-4">
+         <label for="price" class="form-label">Price</label>
+         <input name="listing[price]" 
+         placeholder="entrer price"  
+         class="form-control"
+         min="1" 
+         required>
+         <div class="invalid-feedback">Price is not valid</div>
+    </div>
+
+    <div class="mb-3 col-md-8">
+        <label for="country" class="form-label">Country</label>
+        <input name="listing[country]" placeholder="entrer country" class="form-control" min="1" required>
+        <div class="invalid-feedback">Enter Country name</div>
+    </div>
+
+    </div>
+
+    <div class="mb-3">
+        <label for="location" class="form-lable">Location</label>
+        <input name="listing[location]" placeholder="entrer location" type="text" min="1" required>
+        <div class="invalid-feedback">Enter Location</div>
+    </div>
+
+        </div>
+       
+    </div>
+
+<button class="add-btn btn-dark" type="submit">Add</button>
+
+<br>
+<br>
+</form>
+<!-- Isko new.ejs ke sabse niche daal de -->
+<script>
+  (() => {
+    'use strict'
+    const forms = document.querySelectorAll('.needs-validation')
+    Array.from(forms).forEach(form => {
+      form.addEventListener('submit', event => {
+        if (!form.checkValidity()) {
+          event.preventDefault()
+          event.stopPropagation()
+        }
+        form.classList.add('was-validated')
+      }, false)
+    })
+  })()
+</script>
