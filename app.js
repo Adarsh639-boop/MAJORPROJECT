@@ -1,17 +1,15 @@
 const express = require("express");
 const app = express();
 const mongoose = require("mongoose");
-const Listing = require("./models/listing.js");
 const path = require("path");
 const methodOverride = require("method-override");
 const ejsMate = require("ejs-mate");
-const wrapAsync = require("./utils/wrapAsync.js");
 const ExpressError = require("./utils/ExpresError.js");
 const { listingSchema } = require("./schema.js");
 const { reviewSchema } = require("./schema.js");
-const Review = require("./models/review.js");
 
 const listings = require("./routes/listing.js");
+const reviews = require("./routes/review.js");
 
 const MONGO_URL = "mongodb://127.0.0.1:27017/wonderlust";
 
@@ -53,6 +51,8 @@ app.get("/testListing",async(req,res) => {
 
 
 */
+app.use("/listings",listings);
+app.use("/listings/:id/reviews",reviews);
 
 app.get("/",(req,res) => {
     res.send("i am root");
@@ -79,32 +79,6 @@ const validationReview = (req,res,next)=>{
 };
 
 app.use("/listings",listings);
-
-//Reviews me post route
-app.post("/listings/:id/reviews",validationReview,wrapAsync(async(req,res) => {
-    let listing = await Listing.findById(req.params.id);
-    let newReview = new Review(req.body.review);
-
-    listing.reviews.push(newReview);
-
-    await newReview.save();
-    await listing.save();
-
-    console.log("new Review saved");
-    res.redirect(`/listings/${listing._id}`); 
-}));
-
-// Delete Review route
-
-app.delete("/listings/:id/reviews/:reviewId",
-    wrapAsync(async(req,res)=>{
-        let {id, reviewId } = req.params;
-
-        await Listing.findByIdAndUpdate(id,{$pull: {reviews: reviewId}});
-        await Review.findByIdAndDelete(reviewId);
-        res.redirect(`/listings/${id}`);
-    })
-);
 
 
 app.all("/*splat",(req,res,next) => {

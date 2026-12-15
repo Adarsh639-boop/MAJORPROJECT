@@ -83,3 +83,13 @@ Incoming HTTP requests flow through Express middlewares in this exact order:
 - **Why use `method-override`?** HTML `<form>` tags only support `GET` and `POST`. `method-override` intercepts `POST` requests with `?_method=PUT` or `?_method=DELETE` and maps them to Express `PUT`/`DELETE` routes.
 - **Why use `wrapAsync`?** Unhandled promise rejections inside Express `async` route handlers crash the server unless caught and passed to `next(err)`. `wrapAsync(fn)` automates `.catch(next)` for every async route.
 - **Why use both `$pull` and `findByIdAndDelete` when deleting a review?** `findByIdAndDelete` removes the review from the `reviews` collection, while `$pull` removes its dangling ObjectId reference from the parent `Listing` document's `reviews` array.
+What is state? =>  
+
+Stateful protocol =>  require server to save status and session information
+exm:=> ftp=file transfer protocol ==> server ke andar session se related  data store krte hai
+
+Stateless protocol => does not require the server to retain the server information ==> server ke andar session se related koi data store nhi krte hai
+exm: => http protocol
+
+cash payment ==> StateLess protocol
+online transaction ==> Statefull protocol
