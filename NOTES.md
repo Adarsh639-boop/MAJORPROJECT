@@ -85,11 +85,27 @@ Incoming HTTP requests flow through Express middlewares in this exact order:
 - **Why use both `$pull` and `findByIdAndDelete` when deleting a review?** `findByIdAndDelete` removes the review from the `reviews` collection, while `$pull` removes its dangling ObjectId reference from the parent `Listing` document's `reviews` array.
 What is state? =>  
 
-Stateful protocol =>  require server to save status and session information
+__**Stateful protocol** => require server to save status and session information
 exm:=> ftp=file transfer protocol ==> server ke andar session se related  data store krte hai
 
-Stateless protocol => does not require the server to retain the server information ==> server ke andar session se related koi data store nhi krte hai
+__**Stateless protocol** => does not require the server to retain the server information ==> server ke andar session se related koi data store nhi krte hai
 exm: => http protocol
 
 cash payment ==> StateLess protocol
 online transaction ==> Statefull protocol
+_**Express Session** ==> An Attempt to make our session stateful
+user kissi website ya e commerce pr koi item apne cart me add krta hai to uss user ko ek seprate session id deke uski cart prepare krne me help krta hai express sessions jisse kissi 2 users ko same session id na mile and all of this get happen on server side 
+__**On client side** ==> express sessions sends only session id to the end user's device
+And this little information (session id) stored in browser in form of cookie
+And for diffent users there are different cookie
+And the information of cart user items which has added in cart is stored in server side
+Aur ye cart wali cheezen kissi temporary storage(RAM) me rakha jata hai na ki original database   me.                                                                                                                                                                     
+const session = require("express-session");
+app.use(session({secret: "my secrect"}));
+app.get("/test",(req,res) => {
+  res.send("test successful");
+});                                                                                                                                                                                                                                                                         
+Smae browser me same session id ke liye different tabs ke liye cookies ki value same hogi but if we change the browser then the cookies ki value for same session will be change soo it will detect it like a different user in same session.
+__**req.session** ===> ek single session ko track krta hai aur ussi session me hm number of request ko check krne ke liye req.session.count ===> use krte hai.
+**app.use(session({secret:"myspersecretstring",   resave: false, saveUninitialized: true,}))**                                                                                                     
+**How we stores data in sever side and use that data in our browser side by using Express Sessions** ===>
